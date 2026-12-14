@@ -1,2 +1,5 @@
-_site/
+data/
+logs/
+site/
 node_modules/
+docs/.git/
