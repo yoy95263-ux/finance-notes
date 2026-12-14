@@ -36,3 +36,11 @@ const idx = HEAD("信用卡與貸款比較整理","台灣信用卡、貸款、�
 fs.writeFileSync(SITE+"/index.html", idx);
 console.log("pages", posts.length);
 
+const BASE = "https://yoy95263-ux.github.io/finance-notes";
+const sm = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
+  `<url><loc>${BASE}/</loc></url>` +
+  posts.map(p=>`<url><loc>${BASE}/p/${p.slug}/</loc></url>`).join("") + `</urlset>`;
+fs.writeFileSync(SITE+"/sitemap.xml", sm);
+fs.writeFileSync(SITE+"/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n");
+console.log("sitemap+robots ok", posts.length);

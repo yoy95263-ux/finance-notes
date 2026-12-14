@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yoy95263-ux.github.io/finance-notes/sitemap.xml

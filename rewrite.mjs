@@ -34,15 +34,17 @@ for(const f of files){
   if(/Money101 - /.test(d.title||`) || (d.paras?.[0]||`).length < 60){ bad++; continue }
   const src = (d.title||"") + "\n" + (d.h2||[]).join("\n") + "\n" + (d.paras||[]).join("\n");
   let o = null;
-  for(let a=0;a<3 && !o;a++){
+  for(let a=0;a<2 && !o;a++){
     try{ o = parse(await call(src)) }catch(e){ if(String(e.message).includes("429")) await sleep(15000) }
-    if(!o) await sleep(6000);
+    if(!o) await sleep(1800);
   }
-  if(!o){ bad++; console.log("bad", f); await sleep(3000); continue }
+  if(!o){ bad++; console.log("bad", f); await sleep(900); continue }
   fs.writeFileSync(out, JSON.stringify({ ...o, srcUrl: d.url, id: f.replace(".json",""), at:new Date().toISOString() }));
   ok++;
   if(ok % 5 === 0) console.log("rw", ok);
   await sleep(4000);
 }
 console.log("done ok="+ok+" bad="+bad);
+
+
 
