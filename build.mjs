@@ -15,6 +15,7 @@ const posts = fs.readdirSync(RW).filter(f=>f.endsWith(".json")).map(f=>{
 }).filter(p=>p.title && p.body);
 const HEAD = (t,desc) => `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="X5I6eUBotiTbstB0jmrZ_wcVHfk144DX12z3VJjqg8w">
 <title>${esc(t)}</title><meta name="description" content="${esc(desc).slice(0,150)}">
 <style>body{max-width:760px;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"Noto Sans TC",sans-serif;color:#1a1a1a}
 h1{font-size:1.6em;line-height:1.35}h2{font-size:1.15em;margin-top:1.8em;border-left:4px solid #0a58ca;padding-left:.6em}
@@ -44,3 +45,4 @@ const sm = `<?xml version="1.0" encoding="UTF-8"?>
 fs.writeFileSync(SITE+"/sitemap.xml", sm);
 fs.writeFileSync(SITE+"/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n");
 console.log("sitemap+robots ok", posts.length);
+
